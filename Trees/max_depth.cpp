@@ -33,11 +33,12 @@ int main(){
     root->left->right->right = new Node(9);
     root->right = new Node(3);
     root->right->left = new Node(4);
-  //  root->right->left->left = new Node(5);
- //   root->right->left->left->right = new Node(10);
-//    root->right->right = new Node(6);
+    root->right->left->left = new Node(5);
+    root->right->left->left->right = new Node(10);
+      root->right->right = new Node(6);
 
-    int height = maxDepth(root); 
+    int height = maxDepth(root);
+     
 
     cout<<"height = "<<height<<endl;
 

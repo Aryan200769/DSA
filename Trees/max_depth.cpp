@@ -16,12 +16,10 @@ int maxDepth(Node* root){
     if (root == NULL){
         return 0 ;
     }
-    // } else if (root-> left == NULL && root -> right == NULL){
-    //     return 1 ;
-    // }
     else {
-        int height = max(1 + maxDepth(root-> left) , 1 + maxDepth(root -> right));
-        return height; 
+        int lh = maxDepth(root-> left);
+        int rh = maxDepth(root -> right);
+        return 1 + max( lh , rh ); 
     }
 }
 
@@ -35,7 +33,7 @@ int main(){
     root->right->left = new Node(4);
     root->right->left->left = new Node(5);
     root->right->left->left->right = new Node(10);
-      root->right->right = new Node(6);
+    root->right->right = new Node(6);
 
     int height = maxDepth(root);
      

@@ -1,0 +1,60 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+struct Node{
+    int val ;
+    Node* left; 
+    Node* right; 
+
+    Node(int data){
+        val = data ; 
+        left = right = NULL ;
+    }
+};
+
+vector<int> TopView(Node* root){
+    vector<int> ans ; 
+    if (!root) return ans ;
+
+    map<int , int> mpp ; 
+    queue<pair<Node* , int >> q ; 
+    q.push({root , 0}) ; 
+
+    while (!q.empty()){
+        auto p = q.front() ; 
+        q.pop() ; 
+        Node* node = p.first ; 
+        int line = p.second ; 
+
+        if (mpp.find(line) == mpp.end()) mpp[line] = node -> val ; // check if the same line is present or not 
+
+        if (node -> left) q.push({node -> left , line - 1}) ;  
+        if (node -> right) q.push({node -> right , line + 1}) ;  
+    }
+
+    for (auto i : mpp){
+        ans.push_back(i.second) ; 
+    }
+
+    return ans ; 
+}
+
+int main(){
+    Node* root = new Node(1); 
+    root -> left = new Node(2) ; 
+    root -> left -> left = new Node(4) ; 
+    root -> left -> right = new Node(5) ; 
+    root -> left -> right -> left = new Node(6) ;
+    root -> right = new Node(3) ;
+    root -> right -> right = new Node(7) ;
+    
+    vector<int> vec = TopView(root) ; 
+
+    for (int i : vec){
+        cout<<i<<" ";
+    }
+
+    cout<<endl ;
+
+    return 0 ;
+}
